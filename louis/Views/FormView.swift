@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 
 // TODO: Ensure all cells are the same height.
+// TODO: Start weight shoudln't be able to be 0
 
 struct FormView: View {
     
@@ -133,6 +134,7 @@ struct FormView: View {
                     }
                 }
             }
+            // TODO: I think there's a new approach in iOS 27 that allows this to be more succinct
             .alert(
                 alertState.title,
                 isPresented: isAlertPresented,

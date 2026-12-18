@@ -9,18 +9,19 @@ import SwiftUI
 import SwiftData
 
 // TODO: Ensure height of each row is uniform
-// TODO: Is there a better way to represent start/end weight for in-progress meals?
+// TODO: Is there a better way to represent start/end weight for in-progress meals? You can get the endweight to disappear by clearing out the view which is weird.
 // TODO: All previews should pull from the same sample data.
 
 // TODO: I think I want a utility where form fields can be populated from a meal. To avoid this redundant init.
-// TODO: We also want to add a warning if start weight is less than end weight,
-// like in FormView.
-// TODO: Changing water units when quantity is 0 allows you to save changes. 
+// TODO: Clearly there are very similar patterns here with FormView. Are there ways to better unify them?
+// TODO: The dismiss button is inherently non-obvious
+// TODO: Changing water units when quantity is 0 allows you to save changes.
 struct EditView: View {
     
     // MARK: API
     
-    // TODO: Should Meal be a binding in case it's changed in the DB?
+    // TODO: This really be a snapshot rather than an observation of the underlying DB,
+    // so the view doesn't reload if the underlying data changes whilst editing.
     var meal: Meal
     
     // MARK: Init
@@ -55,9 +56,9 @@ struct EditView: View {
     
     @FocusState private var showKeyboard: Bool
     
-    // TODO: Add alert (or warning, if applicable) when a field is missing
     enum AlertState {
         case invalidStartWeight
+        case endWeightGreaterThanStartWeight(Double) // TODO: readability
         case unsavedChanges
         case writeFailed
         
@@ -65,10 +66,12 @@ struct EditView: View {
             switch self {
             case .invalidStartWeight:
                 return "Invalid start weight."
+            case .endWeightGreaterThanStartWeight:
+                return "Are you sure the end weight is greater than the start weight?"
             case .unsavedChanges:
                 return "Are you sure you want to discard your changes?"
             case .writeFailed:
-                return "Write to storage failed." // TODO: duplicated
+                return "Write to storage failed."
             }
         }
     }
@@ -153,6 +156,11 @@ struct EditView: View {
                     Button("Discard", role: .destructive) {
                         dismiss()
                     }
+                case .endWeightGreaterThanStartWeight(let startWeight):
+                    Button("Back", role: .cancel) {}
+                    Button("Yes", role: .confirm) {
+                        write(startWeight: startWeight)
+                    }
                 case .invalidStartWeight, .writeFailed:
                     Button(role: .cancel) {}
                 }
@@ -181,17 +189,25 @@ struct EditView: View {
     
     
     func save() {
-        guard let startWeight else {
-            // TODO: This should also be presented if the startWeight is
-            // negative or 0
+        guard let startWeight, startWeight > 0 else {
             alertState = .invalidStartWeight
             return
         }
         
+        if let endWeight {
+            guard startWeight >= endWeight else {
+                alertState = .endWeightGreaterThanStartWeight(startWeight)
+                return
+            }
+        }
+        write(startWeight: startWeight)
+    }
+    
+    func write(startWeight: Double) {
         meal.startDate = startDate
         meal.endDate = endDate
         meal.startWeight = startWeight
-        meal.endWeight = endWeight
+        meal.endWeight = endWeight // TODO: how does nil endweight work here?
         meal.brand = brand
         meal.waterQuantity = waterQuantity ?? 0
         meal.waterUnits = waterUnits
