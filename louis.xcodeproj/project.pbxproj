@@ -57,17 +57,9 @@
 		944E538D307F89CA00EFBEE8 /* updaterExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = updaterExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		944E538F307F89CA00EFBEE8 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		944E5391307F89CA00EFBEE8 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		944E53A5307FD89C00EFBEE8 /* updaterExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = updaterExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		944E53A0307F89CC00EFBEE8 /* Exceptions for "updater" folder in "updaterExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 944E538C307F89CA00EFBEE8 /* updaterExtension */;
-		};
 		94CDAB55309E067F00CAA0FD /* Exceptions for "louis" folder in "updaterExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -95,14 +87,6 @@
 		944E5379307F850D00EFBEE8 /* louisUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = louisUITests;
-			sourceTree = "<group>";
-		};
-		944E5393307F89CA00EFBEE8 /* updater */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				944E53A0307F89CC00EFBEE8 /* Exceptions for "updater" folder in "updaterExtension" target */,
-			);
-			path = updater;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -144,11 +128,9 @@
 		944E5356307F850B00EFBEE8 = {
 			isa = PBXGroup;
 			children = (
-				944E53A5307FD89C00EFBEE8 /* updaterExtension.entitlements */,
 				944E5361307F850B00EFBEE8 /* louis */,
 				944E536F307F850D00EFBEE8 /* louisTests */,
 				944E5379307F850D00EFBEE8 /* louisUITests */,
-				944E5393307F89CA00EFBEE8 /* updater */,
 				944E538E307F89CA00EFBEE8 /* Frameworks */,
 				944E5360307F850B00EFBEE8 /* Products */,
 				944E53A730810BE100EFBEE8 /* Shared */,
@@ -266,9 +248,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				944E5393307F89CA00EFBEE8 /* updater */,
 			);
 			name = updaterExtension;
 			packageProductDependencies = (
