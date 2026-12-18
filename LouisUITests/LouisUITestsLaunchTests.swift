@@ -1,13 +1,13 @@
 //
-//  louisUITestsLaunchTests.swift
-//  louisUITests
+//  LouisUITestsLaunchTests.swift
+//  LouisUITests
 //
 //  Created by Meg Grasse on 10/14/26.
 //
 
 import XCTest
 
-final class louisUITestsLaunchTests: XCTestCase {
+final class LouisUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true

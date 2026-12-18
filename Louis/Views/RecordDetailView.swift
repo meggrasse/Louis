@@ -1,6 +1,6 @@
 //
 //  RecordDetailView.swift
-//  louis
+//  Louis
 //
 //  Created by Meg Grasse on 04/11/2026.
 //

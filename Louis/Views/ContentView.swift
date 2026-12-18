@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  louis
+//  Louis
 //
 //  Created by Meg Grasse on 10/14/26.
 //
